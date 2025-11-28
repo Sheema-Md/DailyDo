@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DailyDo – Your Smart Task Manager</title>
+  <link rel="icon" href="favicon.ico?v=2">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- App wrapper (data-theme switched via JS) -->
+  <div class="app" id="app">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo">DailyDo</div>
+        <select id="mobileListDropdown" class="mobile-list-dropdown hidden">
+        </select>
+
+      </div>
+
+      <div class="header-right">
+        <div id="todayDisplay" class="today-display" aria-live="polite"></div>
+
+        <div class="header-controls">
+          <select id="sortSelect" class="control-select" title="Sort tasks">
+            <option value="date-asc">Sort: Date ↑</option>
+            <option value="date-desc">Sort: Date ↓</option>
+            <option value="important">Sort: Important</option>
+            <option value="created-desc">Sort: Newest</option>
+          </select>
+
+          <button id="clearAll" class="icon-btn clear-top" title="Clear all tasks">Clear All</button>
+
+          <div class="theme-palette" aria-label="Choose theme">
+            <!-- color buttons injected in HTML for simplicity -->
+            <button class="theme-btn" data-theme="light" style="background:linear-gradient(135deg,#fff,#f3f4f6)"
+              title="Light"></button>
+            <button class="theme-btn" data-theme="dark" style="background:linear-gradient(135deg,#0b1220,#0f1724)"
+              title="Dark"></button>
+            <button class="theme-btn" data-theme="green" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)"
+              title="Green"></button>
+            <button class="theme-btn" data-theme="purple" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff)"
+              title="Purple"></button>
+            <button class="theme-btn" data-theme="blue" style="background:linear-gradient(135deg,#e0f2fe,#c7d2fe)"
+              title="Blue"></button>
+            <button class="theme-btn" data-theme="pink" style="background:linear-gradient(135deg,#ffe4f0,#ffdbef)"
+              title="Pink"></button>
+            <button class="theme-btn" data-theme="yellow" style="background:linear-gradient(135deg,#fff7cc,#fff1a8)"
+              title="Yellow"></button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main two-column layout -->
+    <div class="container">
+      <!-- Sidebar (lists) -->
+      <aside class="sidebar">
+        <div class="sidebar-top">
+          <div class="sidebar-section-title">My Lists</div>
+          <ul id="listsContainer" class="lists"></ul>
+        </div>
+
+        <div class="sidebar-actions">
+          <button id="addListBtn" class="add-list-btn">+ New list</button>
+        </div>
+
+        <div class="sidebar-footer">
+          <small>Stay Organised • Stay Productive  • DailyDo</small>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="main">
+        <div class="main-panel">
+          <!-- Quick add -->
+          <div class="quick-add">
+            <button id="quickCheck" class="circle-btn" title="Add task (press Enter)">
+              <!-- circle icon -->
+              ✓
+            </button>
+            <input id="taskInput" class="task-input" type="text" placeholder="Add a task" aria-label="Task title" />
+            <input id="deadlineInput" class="date-input" type="date" aria-label="Deadline" />
+            <select id="listSelect" class="list-select" aria-label="Choose list"></select>
+            <button id="addTaskBtn" class="btn-primary">Add</button>
+          </div>
+
+          <!-- Info row -->
+          <div class="info-row">
+            <div id="activeListTitle" class="active-list-title">General</div>
+
+            <div class="info-actions">
+              <div id="todayCount" class="today-count"></div>
+              <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="active">Active</button>
+                <button class="filter-btn" data-filter="completed">Completed</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks list -->
+          <section class="tasks-area">
+            <ul id="tasksList" class="tasks-list" aria-live="polite"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="modal-card">
+        <h3>Edit Task</h3>
+        <label class="modal-row">
+          <span>Title</span>
+          <input id="editTitle" type="text" />
+        </label>
+        <label class="modal-row">
+          <span>Deadline</span>
+          <input id="editDeadline" type="date" />
+        </label>
+        <label class="modal-row">
+          <span>List</span>
+          <select id="editListSelect"></select>
+        </label>
+
+        <div class="modal-actions">
+          <button id="saveEditBtn" class="btn-primary">Save</button>
+          <button id="cancelEditBtn" class="btn-ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
